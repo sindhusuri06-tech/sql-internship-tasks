@@ -1,0 +1,56 @@
+-- SQL Internship Task 1: Joins Practice
+
+-- Create Tables
+CREATE TABLE Students (
+    student_id INT,
+    student_name VARCHAR(50),
+    department_id INT
+);
+
+CREATE TABLE Departments (
+    department_id INT,
+    department_name VARCHAR(50)
+);
+
+-- Insert Data
+INSERT INTO Students VALUES
+(1, 'Sindhu', 101),
+(2, 'Arun', 102),
+(3, 'Kavi', 103),
+(4, 'Meena', NULL);
+
+INSERT INTO Departments VALUES
+(101, 'Biomedical'),
+(102, 'Computer Science'),
+(104, 'Mechanical');
+
+-- INNER JOIN
+SELECT Students.student_id, Students.student_name, Departments.department_name
+FROM Students
+INNER JOIN Departments
+ON Students.department_id = Departments.department_id;
+
+-- LEFT JOIN
+SELECT Students.student_id, Students.student_name, Departments.department_name
+FROM Students
+LEFT JOIN Departments
+ON Students.department_id = Departments.department_id;
+
+-- RIGHT JOIN
+SELECT Students.student_id, Students.student_name, Departments.department_name
+FROM Students
+RIGHT JOIN Departments
+ON Students.department_id = Departments.department_id;
+
+-- FULL JOIN (Using UNION)
+SELECT Students.student_id, Students.student_name, Departments.department_name
+FROM Students
+LEFT JOIN Departments
+ON Students.department_id = Departments.department_id
+
+UNION
+
+SELECT Students.student_id, Students.student_name, Departments.department_name
+FROM Students
+RIGHT JOIN Departments
+ON Students.department_id = Departments.department_id;
